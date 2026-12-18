@@ -45,16 +45,16 @@ Explore all supported markets and specs at [spaceinvoices.com/countries/](https:
 ## Quick Example
 
 ```ts
-import SpaceInvoices from "@spaceinvoices/js-sdk";
+import SpaceInvoices from "@spaceinvoices/js-sdk/sdk";
 
-const client = new SpaceInvoices({
+const sdk = new SpaceInvoices({
   accessToken: process.env.SPACE_INVOICES_API_KEY!,
 });
 
-const invoice = await client.invoices.create(
+const invoice = await sdk.invoices.create(
   {
     customer: { name: "Acme GmbH", country_code: "DE" },
-    items: [{ name: "Platform subscription", quantity: 1, price: 299 }],
+    items: [{ name: "Platform subscription", quantity: 1, price: 299, taxes: [{ rate: 19 }] }],
   },
   { entity_id: process.env.SPACE_INVOICES_ENTITY_ID! }
 );
